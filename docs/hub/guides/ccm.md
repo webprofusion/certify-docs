@@ -65,6 +65,10 @@ Stored credentials, CA accounts, and similar items remain per-instance settings.
 
 The Hub does not currently push global ACME accounts or stored credentials to all managed instances.
 
+## Hub-Only Deployment Tasks
+
+Some deployment tasks only run on an instance joined to a Management Hub. An instance can still run them while it is temporarily disconnected from its Hub. If it goes 30 days without connecting, these tasks fail with **Management Hub not connected** until the instance connects to its Hub again.
+
 ## Restricting Local Changes
 
 If an instance should only be administered through the Hub, you can stop it being changed on the instance itself. In the Hub, select the instance, open its settings and go to **Advanced > Local Changes**:
