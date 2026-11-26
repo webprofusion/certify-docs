@@ -134,11 +134,18 @@ Use tags for:
 
 Use Hub for settings which apply to the hub as a whole. Its **General** tab covers:
 
+- the hub's own name (see [System title](#system-title))
 - whether tag-scoped principals may use untagged managed challenges
 - whether managed challenges enforce strict CNAME delegation (see [Enforce strict CNAME delegation](#enforce-strict-cname-delegation))
 - whether the hub may subscribe to its own managed certificates, so one certificate can have several subscriptions on the hub with deployment tasks split between them (see [Certificate subscriptions](certificate-subscriptions.md#subscribing-on-the-hub-to-its-own-certificates))
 - whether joined instances must sign their joining checks (see [Enforce signed joining checks](#enforce-signed-joining-checks))
 - how long activity and request history is kept
+
+### System title
+
+**System Title** gives the hub a name of your own, such as "Our Cert Manager", so users know which system they are working in. It replaces "Certify The Web / Management Hub" in the app bar and "Management Hub" in page breadcrumbs, and is shown in the home page heading, in browser tab titles and on the sign in page. The version number at the foot of the navigation menu still names Certify The Web when you hover over it. It can be up to 20 characters. Leave it blank to use the default name.
+
+The sign in page shows the title before anyone signs in, so anyone who can reach the hub can see it.
 
 ### Enforce signed joining checks
 
