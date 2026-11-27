@@ -49,7 +49,7 @@ A win-acme renewal split by host, domain or site appears as one item per certifi
 
 | Source setting | In Certify |
 | --- | --- |
-| ACME server | The matching certificate authority. A server not configured here blocks import until it is added as a custom certificate authority. |
+| ACME server | The matching certificate authority. For a server not configured here, choose this instance's default certificate authority or another one it has an account for, or add the server as a custom certificate authority. win-acme's account is only imported for a matching certificate authority. |
 | ACME account | An existing account here for the same certificate authority is used. If there is none, the source account is imported. |
 | Manual, IIS and CSR targets | Identifiers, IIS site, or the certificate request with its private key file. A certificate request created by a script blocks import. |
 | Key type, key reuse, OCSP must-staple, preferred issuer, profile | The same request settings. |
