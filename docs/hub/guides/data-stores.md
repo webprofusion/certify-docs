@@ -167,9 +167,11 @@ This applies to external databases only. Multiple services reading and writing t
 
 ## When the Data Store Is Unavailable
 
-If an instance cannot open its data store at startup, the service starts in **degraded mode** rather than failing outright. Certificate management functionality is disabled until the connection is restored, and the failure is reported in **Settings > System > Status** and in the service log.
+At startup the service retries its data store connection for up to 60 seconds, which covers a database server that is still starting, such as when both start together after a reboot. If it still cannot connect, the service logs the reason and stops rather than running without its data. The Windows installers configure the service to restart itself after a failure (after 30 seconds, then every 60 seconds), and the Linux service unit restarts it automatically, so the service keeps trying until the database is available. If you created the service yourself, configure an equivalent restart policy.
 
-If this happens:
+If the data store becomes unavailable while the service is running, the service enters **degraded mode**. Certificate management functionality is disabled and the service periodically tries to reconnect. The failure is reported in **Settings > System > Status** and in the service log.
+
+If the data store stays unavailable:
 
 1. Check **System > Status** and the service log for the reported reason.
 2. Confirm the database server is reachable and accepting connections from the instance.
