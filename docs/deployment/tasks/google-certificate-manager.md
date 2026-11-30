@@ -5,8 +5,8 @@ sidebar_label: Google Cloud Certificate Manager
 description: Deploy the certificate to Google Cloud Certificate Manager as a self-managed certificate, updated in place on each renewal.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

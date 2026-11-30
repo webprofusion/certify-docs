@@ -5,8 +5,8 @@ sidebar_label: CyberArk Conjur
 description: Store the certificate, private key and chain in CyberArk Conjur variables, updated on each renewal.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

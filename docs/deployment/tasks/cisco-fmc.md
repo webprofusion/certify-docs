@@ -5,8 +5,8 @@ sidebar_label: Cisco Secure Firewall
 description: Replace a PKCS12 certificate enrollment on Cisco Secure Firewall Management Center and reinstall it on threat defense devices.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

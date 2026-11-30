@@ -5,8 +5,8 @@ sidebar_label: FortiGate
 description: Import the certificate to a Fortinet FortiGate and move the settings that used the previous certificate to it.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

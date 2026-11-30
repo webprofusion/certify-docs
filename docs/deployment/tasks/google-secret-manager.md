@@ -5,8 +5,8 @@ sidebar_label: Google Cloud Secret Manager
 description: Store the certificate, private key and chain as a JSON secret in Google Cloud Secret Manager, adding a new version on each renewal.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

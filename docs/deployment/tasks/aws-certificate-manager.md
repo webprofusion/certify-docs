@@ -5,8 +5,8 @@ sidebar_label: AWS Certificate Manager
 description: Import the certificate to AWS Certificate Manager (ACM), keeping the same ARN on each renewal.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

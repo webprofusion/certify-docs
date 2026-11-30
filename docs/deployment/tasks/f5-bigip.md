@@ -5,8 +5,8 @@ sidebar_label: F5 BIG-IP
 description: Add or update a named SSL certificate, key and chain on an F5 BIG-IP.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

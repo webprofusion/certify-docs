@@ -5,8 +5,8 @@ sidebar_label: NetScaler ADC
 description: Add or update a named certificate-key pair on a NetScaler ADC (Citrix ADC).
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

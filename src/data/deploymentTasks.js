@@ -43,9 +43,9 @@ const deploymentTaskGroups = [
     label: 'Secrets vaults',
     tasks: [
       { id: 'deployment/tasks/azure-key-vault', name: 'Azure Key Vault', icon: 'azure', description: 'Store the certificate in Azure Key Vault, including sovereign clouds.' },
-      { id: 'deployment/tasks/aws-secrets-manager', name: 'AWS Secrets Manager', icon: 'secret-key', description: 'Store the certificate, key and chain as a JSON secret in AWS Secrets Manager.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/google-secret-manager', name: 'Google Cloud Secret Manager', icon: 'secret-key', description: 'Store the certificate, key and chain as a JSON secret in Google Cloud Secret Manager.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/cyberark-conjur', name: 'CyberArk Conjur', icon: 'secret-key', description: 'Store the certificate, key and chain in CyberArk Conjur variables.', flags: ['hub', 'preview'] },
+      { id: 'deployment/tasks/aws-secrets-manager', name: 'AWS Secrets Manager', icon: 'secret-key', description: 'Store the certificate, key and chain as a JSON secret in AWS Secrets Manager.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/google-secret-manager', name: 'Google Cloud Secret Manager', icon: 'secret-key', description: 'Store the certificate, key and chain as a JSON secret in Google Cloud Secret Manager.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/cyberark-conjur', name: 'CyberArk Conjur', icon: 'secret-key', description: 'Store the certificate, key and chain in CyberArk Conjur variables.', flags: ['hub', 'beta'] },
       { id: 'deployment/tasks/hashicorp-vault', name: 'HashiCorp Vault', icon: 'hashicorp-vault', description: 'Store the certificate and key as secrets in HashiCorp Vault.' },
       { id: 'deployment/tasks/doppler', name: 'Doppler', icon: 'secret-key', description: 'Store the certificate and key as secrets in a Doppler project.' }
     ]
@@ -54,9 +54,9 @@ const deploymentTaskGroups = [
     key: 'cloud',
     label: 'Cloud services',
     tasks: [
-      { id: 'deployment/tasks/aws-certificate-manager', name: 'AWS Certificate Manager', icon: 'aws-certificate-manager', description: 'Import to ACM for load balancers, CloudFront and API Gateway.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/google-certificate-manager', name: 'Google Cloud Certificate Manager', icon: 'load-balancer', description: 'Update a self-managed certificate used by Google Cloud load balancers.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/kubernetes-secret', name: 'Kubernetes TLS Secret', icon: 'secret-key', description: 'Store the certificate as a TLS secret for ingress controllers and pods, and restart workloads.', flags: ['hub', 'preview'] },
+      { id: 'deployment/tasks/aws-certificate-manager', name: 'AWS Certificate Manager', icon: 'aws-certificate-manager', description: 'Import to ACM for load balancers, CloudFront and API Gateway.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/google-certificate-manager', name: 'Google Cloud Certificate Manager', icon: 'load-balancer', description: 'Update a self-managed certificate used by Google Cloud load balancers.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/kubernetes-secret', name: 'Kubernetes TLS Secret', icon: 'secret-key', description: 'Store the certificate as a TLS secret for ingress controllers and pods, and restart workloads.', flags: ['hub', 'beta'] },
       { id: 'deployment/tasks/task-azure-app-service', name: 'Azure App Service', icon: 'azure', description: 'Apply the certificate to an Azure web app or function app.', flags: ['deprecated'] }
     ]
   },
@@ -64,19 +64,19 @@ const deploymentTaskGroups = [
     key: 'load-balancers',
     label: 'Load balancers and application delivery',
     tasks: [
-      { id: 'deployment/tasks/f5-bigip', name: 'F5 BIG-IP', icon: 'f5', description: 'Add or update a named certificate and key used by client SSL profiles.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/netscaler', name: 'NetScaler ADC', icon: 'load-balancer', description: 'Add or update a certificate-key pair bound to virtual servers.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/kemp-loadmaster', name: 'Kemp LoadMaster', icon: 'progress', description: 'Add or replace a named certificate used by Virtual Services.', flags: ['hub', 'preview'] }
+      { id: 'deployment/tasks/f5-bigip', name: 'F5 BIG-IP', icon: 'f5', description: 'Add or update a named certificate and key used by client SSL profiles.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/netscaler', name: 'NetScaler ADC', icon: 'load-balancer', description: 'Add or update a certificate-key pair bound to virtual servers.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/kemp-loadmaster', name: 'Kemp LoadMaster', icon: 'progress', description: 'Add or replace a named certificate used by Virtual Services.', flags: ['hub', 'beta'] }
     ]
   },
   {
     key: 'firewalls',
     label: 'Firewalls and VPN gateways',
     tasks: [
-      { id: 'deployment/tasks/fortigate', name: 'FortiGate', icon: 'fortinet', description: 'Import to FortiOS and move admin, SSL VPN and VIP settings to it.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/palo-alto', name: 'Palo Alto Networks', icon: 'palo-alto', description: 'Replace a named certificate on a PAN-OS firewall and commit.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/sonicwall', name: 'SonicWall', icon: 'firewall', description: 'Import to SonicOS 7 and switch HTTPS management and SSL VPN to it.', flags: ['hub', 'preview'] },
-      { id: 'deployment/tasks/cisco-fmc', name: 'Cisco Secure Firewall', icon: 'cisco', description: 'Replace a PKCS12 enrollment on FMC and reinstall it on FTD devices.', flags: ['hub', 'preview'] }
+      { id: 'deployment/tasks/fortigate', name: 'FortiGate', icon: 'fortinet', description: 'Import to FortiOS and move admin, SSL VPN and VIP settings to it.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/palo-alto', name: 'Palo Alto Networks', icon: 'palo-alto', description: 'Replace a named certificate on a PAN-OS firewall and commit.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/sonicwall', name: 'SonicWall', icon: 'firewall', description: 'Import to SonicOS 7 and switch HTTPS management and SSL VPN to it.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/cisco-fmc', name: 'Cisco Secure Firewall', icon: 'cisco', description: 'Replace a PKCS12 enrollment on FMC and reinstall it on FTD devices.', flags: ['hub', 'beta'] }
     ]
   },
   {
@@ -103,7 +103,7 @@ const deploymentTaskGroups = [
 export const taskFlagLabels = {
   automatic: { label: 'Automatic', title: 'Runs by default on every request, without adding a task' },
   hub: { label: 'Management Hub', title: 'Requires Certify Management Hub' },
-  preview: { label: 'Preview', title: 'Not yet in a released version' },
+  preview: { label: 'beta', title: 'Not yet in a released version' },
   experimental: { label: 'Experimental', title: 'Marked as experimental in the app' },
   deprecated: { label: 'Deprecated', title: 'Still available, but no longer recommended' }
 };

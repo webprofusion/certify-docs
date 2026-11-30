@@ -5,8 +5,8 @@ sidebar_label: SonicWall
 description: Import the certificate to a SonicWall firewall and switch HTTPS management and SSL VPN to it.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

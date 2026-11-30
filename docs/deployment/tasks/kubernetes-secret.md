@@ -5,8 +5,8 @@ sidebar_label: Kubernetes TLS Secret
 description: Store the certificate and key as a Kubernetes TLS secret, and optionally restart the workloads that use it.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

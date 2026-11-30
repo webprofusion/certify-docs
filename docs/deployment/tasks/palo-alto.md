@@ -5,8 +5,8 @@ sidebar_label: Palo Alto Networks
 description: Replace a named certificate on a Palo Alto Networks firewall (PAN-OS) and commit the change.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note

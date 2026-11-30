@@ -5,8 +5,8 @@ sidebar_label: Kemp LoadMaster
 description: Add or replace a named SSL certificate on a Progress Kemp LoadMaster.
 ---
 
-:::info Preview
-This task is not in a released version of Certify yet.
+:::info Beta
+This task is a beta release for testing.
 :::
 
 :::note
