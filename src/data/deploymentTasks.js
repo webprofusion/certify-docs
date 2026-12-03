@@ -103,7 +103,7 @@ const deploymentTaskGroups = [
 export const taskFlagLabels = {
   automatic: { label: 'Automatic', title: 'Runs by default on every request, without adding a task' },
   hub: { label: 'Management Hub', title: 'Requires Certify Management Hub' },
-  preview: { label: 'beta', title: 'Not yet in a released version' },
+  beta: { label: 'beta', title: 'Not yet in a released version' },
   experimental: { label: 'Experimental', title: 'Marked as experimental in the app' },
   deprecated: { label: 'Deprecated', title: 'Still available, but no longer recommended' }
 };
