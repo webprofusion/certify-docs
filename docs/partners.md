@@ -25,6 +25,6 @@ Feel free to invite relevant Managed Service Providers and technology consultanc
 [Preferred Data Corporation](https://www.preferreddata.com/services/cybersecurity) : Managed Service Provider. High Point, North Carolina  - contact support@preferreddata.com
 
 ### Netherlands
-[Networking4all](https://docs.networking4all.com/acme/usage/distribute-certificates/certify/) : Specialists in automated SSL/TLS/mTLS management - contact support@networking4all.com
+[Networking4all](https://docs.networking4all.com/acme/usage/distribute-certificates/certify/) : Dutch-speaking PKI and ACME specialists offering implementation, integration and support for Certify Certificate Manager and Certify Management Hub. De Meern, the Netherlands. Contact: f.leest@networking4all.com.
 
 
