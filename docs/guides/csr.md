@@ -20,7 +20,9 @@ To leave added names out of the CSR, enable *Strict ACME Order Identifiers* in t
 In certificate request settings, enable *Require OCSP Must-Staple* to add the OCSP Must Staple extension to the CSR and resulting certificate.
 
 ## CSR Signing Key Algorithm (Private Key)
-By default, Certify uses RSA 2048 for CSR signing keys (the certificate private key). This default was briefly changed in 6.x to ECDSA 256, but many older Windows Server versions were found to be incompatible with that default. You can set preferences globally or per managed certificate in product-specific certificate settings.
+By default, Certify (new installs of 7.5.1 onwards) uses **RSA 3072** for CSR signing keys (the certificate private key), matching current Certificate Authority recommendations for RSA certificates. If you prefer ECDSA, **ECDSA P-384** is currently recommended.
+
+Existing installations that previously saved **RSA 2048** (or **ECDSA P-256**) as their default or per-certificate key type keep their existing setting until you change it. Changing key types can affect compatibility with some deployment targets (for example, older services that do not support ECDSA, or targets such as AWS Certificate Manager that require a new certificate import when changing key type or size), so test changes against your target services before switching globally. You can set preferences globally or per managed certificate in product-specific certificate settings.
 
 ## Re-use a Private Key
 In most cases you will want to use a new private key for each certificate request, but in some cases you may want to re-use an existing private key. For example, if you have a private key that is already in use by another system, or you have a private key that you want to use for multiple certificates. If you check *Use the same Private Key for Renewals* the app will generate a key on next renewal and re-use that for subsequent renewals of the same certificate.
