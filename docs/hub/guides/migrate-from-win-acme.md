@@ -16,7 +16,7 @@ Migration runs on the instance that monitors the certificate (Certify Certificat
 | **Preview** | Reads the renewal and shows what would be created, with each setting marked as mapped, assumed, needing input, or blocking. | Unchanged |
 | **Import** | Creates the managed certificate with auto renewal off. Allowed only when nothing blocks, every input is chosen and any assumptions are accepted. | Unchanged, still renews |
 | **Test** | Runs the validation and deployment checks for the new item. | Unchanged, still renews |
-| **Cut over** | Disables the source renewal and turns on auto renewal here. Needs a passing test. See [how each client is disabled](#how-each-client-is-disabled). | Renewal disabled |
+| **Cut over** | Disables the source renewal and turns on auto renewal here. Needs a passing test. See [how each client is disabled](#how-migration-is-staged). | Renewal disabled |
 | **Verified** | Recorded automatically when this instance first renews the certificate after cut over. | Renewal disabled |
 | **Roll back** | Restores the source renewal and turns auto renewal off here. Available after cut over. | Renewal restored |
 | **Remove source** | Deletes the source renewal and its cached files, after showing exactly which files. | Renewal deleted |

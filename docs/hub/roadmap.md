@@ -30,6 +30,10 @@ The roadmap highlights recently delivered work and the next focus areas for Cert
 
 ## Next Planned Features
 
+- **Post-Quantum Cryptography (PQC) readiness** (see the [Post-Quantum Cryptography Roadmap](/blog/post-quantum-cryptography-roadmap) for full details):
+   - Upgraded default key types (**RSA 3072** default, **ECDSA P-384** recommended) and in-app recommendations when RSA 2048 or ECDSA P-256 is configured.
+   - ML-DSA (FIPS 204) key generation, CSR signing, and ACME order support for private/enterprise CAs and public CA staging endpoints.
+   - Public CA PQC profiles (including emerging standards such as composite signatures or Merkle Tree Certificates), optional dual-certificate workflows (classical + PQC), and deployment task updates as target platforms add native PQC support.
 - Audit trail (OCSF, OTEL) to aid compliance considerations for industry standard information security compliance frameworks (SOC2, ISO 27001 etc).
    - Event history for charting/reporting, e.g. success vs failure events.
 - Revised and extended CLI options for Certify Agent
