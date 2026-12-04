@@ -93,3 +93,5 @@ Post-quantum timelines continue to evolve across NIST, IETF, the CA/Browser Foru
 If your organization is already testing post-quantum certificates with a private ACME CA or has specific compliance or deployment-target requirements, let us know at `support at certifytheweb.com` or on the [Certify Community](https://community.certifytheweb.com) forum — customer feedback directly shapes what we prioritize next.
 
 Most importantly, keep Certify The Web products up to date to benefit from the latest changes and also ensure your operating systems are receiving the latest updates. If your operating system vendor has marked your OS end-of-life you should migrate your application workloads as soon as possible.
+
+For Window Server, *Windows Server 2025* is the first version to [natively support](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389) PQC so you should start planning migration now where possible.
