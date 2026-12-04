@@ -42,12 +42,13 @@ Renewals run the task automatically after the new certificate is issued.
 
 ## How it works
 
-- Intermediate certificates from the certificate chain are added to the LoadMaster's *Intermediate Certs* store first, if they are not already there. They are named `certify-ca-<thumbprint>`. If the LoadMaster rejects one (for example because the same intermediate is already stored under another name), the task logs a warning and carries on.
+- Intermediate certificates from the certificate chain are added to the LoadMaster's *Intermediate Certs* store first, if they are not already there. They are named `certify-ca-<thumbprint>`. If the LoadMaster rejects one (for example because the same intermediate is already stored under another name), the task logs a warning and carries on. If the LoadMaster cannot list its intermediate certificates, the task also warns, adds the intermediates without checking whether they exist, and still deploys the certificate.
 - The certificate and its private key are then uploaded, replacing any existing certificate with the same name.
 - When the task is previewed or validated, it signs in to the LoadMaster and checks which certificates and intermediates already exist, without changing anything. This catches wrong credentials or addresses before a renewal depends on them.
 
 ## Troubleshooting
 
 - **Access denied**: check the API key (or username and password), that the user can manage certificates, and that the API interface is enabled.
-- **Unexpected response**: check the LoadMaster Address points to the LoadMaster management interface and that the API interface is enabled.
+- **Unexpected response**: check the LoadMaster Address points to the LoadMaster management interface and that the API interface is enabled. The message includes the start of what the LoadMaster returned.
+- **Could not list the intermediate certificates**: the LoadMaster returned an error for its own list of intermediate certificates, and the warning includes that error. An error such as `unable to load certificate ... PEM routines ... no start line` means one of the files under *Certificates & Security > Intermediate Certs* is not a PEM certificate. Delete that entry on the LoadMaster and add the intermediate again in PEM format. The certificate is still deployed in the meantime.
 - **Could not connect**: check Certify can reach the management address and port. If the LoadMaster uses a self-signed management certificate, enable *Allow Untrusted LoadMaster Certificate*.
