@@ -118,7 +118,7 @@ For most organizations we recommend:
 
 - If you need to [deploy certificates](deployment/tasks_intro.md) to Windows targets such as services, shares, or IIS, [host the Hub on Windows](hub/installation/windows.md). Some Windows networking features are not available on Linux.
 - The Hub uses [SQLite by default](features/data-stores.md), which is fine for a single instance. Larger deployments can use Microsoft SQL Server or PostgreSQL, and you are responsible for running and backing up those database servers.
-- Do not expose the Hub to the public internet. Keep it on an internal network, behind a VPN, or restricted by firewall rules. See [security and access](hub/guides/security-and-access.md).
+- **Do not expose the Hub to the public internet.** Keep it on an internal network, behind a VPN, or restricted by firewall rules. See [security and access](hub/guides/security-and-access.md).
 
 See [Hub architecture](hub/concepts/architecture.md) and [choosing a management model](hub/concepts/management-models.md) for more detail.
 

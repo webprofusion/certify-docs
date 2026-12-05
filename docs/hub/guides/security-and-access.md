@@ -5,6 +5,14 @@ description: Manage local users, roles, API tokens, service principals, joined-i
 
 # Security and Access
 
+:::danger
+
+**Do not expose the Hub to the public internet.** Keep it on an internal network, behind a VPN, or restricted by firewall rules.
+
+If you are currently using a version lower than 7.2.1 you **must upgrade immediately** or risk the default admin credentials being recreated if you delete it.
+
+:::
+
 ## Security Areas
 
 Under **Settings > Security**, the Hub UI exposes:
