@@ -138,6 +138,8 @@ You can optionally specify environment variables to modify the default config:
 
 `CERTIFY_ADMIN_DEFAULTPWD`: Override the default admin password of `changeme!` used when the default admin account is created on first run.
 
+In releases after v7.5.0 a new password has to be set at the first sign in with the built-in default of `changeme!`. A password you set with `CERTIFY_ADMIN_DEFAULTPWD` is your own choice, so no change is asked for.
+
 In v7.2.0 and earlier these also apply if the default admin account has been deleted, as it is recreated with these values (or `admin` and `changeme!`) the next time the service starts. See [Installation](index.md) for managing the default admin.
 
 `CERTIFY_APPDATA_PATH` : Specify an alternative path to store core service settings. The container user must be able to write to this path.

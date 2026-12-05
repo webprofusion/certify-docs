@@ -9,7 +9,7 @@ Use this guide when you are deploying *Certify Management Hub* for the first tim
 
 1. Choose your platform: [containers](containers.md), [Windows](windows.md), or [Linux](linux.md).
 2. Install the Hub and sign in with the default admin account.
-3. Change the default password immediately.
+3. Set a new password when asked. In v7.5.0 and earlier you are not asked, so change the default password immediately.
 4. Review [Hub service configuration](service.md) before exposing the UI to other users.
 
 ## Installing Certify Management Hub
@@ -27,9 +27,9 @@ You can install the *Certify Management Hub* using docker, various Linux distrib
 
 *Certify Management Hub* can be licensed using the same license key types as *Certify Certificate Manager* (Power Pro or higher bundles), see [Licensing](../../guides/licensing.md) for more information. You can install and evaluate it without a purchase.
 
-**The default admin login is `admin:changeme!` and you should change the password immediately before configuring any other parts of the system.** 
+**The default admin login is `admin:changeme!`.** In releases after v7.5.0 nobody can sign in with the default password: the sign in page asks for a new password first, and the default password can't be set again. This also applies after an upgrade, if the account still has the default password. **In v7.5.0 and earlier you are not asked, so change the password immediately before configuring any other parts of the system.**
 
-Change the default admin's password rather than deleting the account, even if you add your own admin users. From v7.2.1 the default admin can't be deleted. In v7.2.0 and earlier a deleted default admin is recreated with the default username and password the next time the service starts. If you deleted it on one of those versions, upgrade and then change its password.
+Change the default admin's password rather than deleting the account, even if you add your own admin users. From v7.2.1 the default admin can't be deleted. In releases after v7.5.0 it can be [disabled](../guides/security-and-access.md#disabling-an-account) instead, once another administrator can sign in. In v7.2.0 and earlier a deleted default admin is recreated with the default username and password the next time the service starts. If you deleted it on one of those versions, upgrade and then change its password.
 
 If you lose access to every administrator account, an administrator on the Hub machine can recover access with the [Hub CLI](../guides/hub-cli.md#break-glass-administration).
 

@@ -36,7 +36,7 @@ rm -rf ./certify-hub*
 Alternatively, manually update and configure your install to your own preferences, you will need to run the executable `<install location>/Certify.HubService` to run the service and the user for the process will need to write to `/usr/share/certify`.
 
 ### Post Install Steps
-The default configuration will make the service and UI available at `http://localhost:8080`, with the default username `admin` and default password `changeme!`.
+The default configuration will make the service and UI available at `http://localhost:8080`, with the default username `admin` and default password `changeme!`. You are asked to set a new password when you first sign in (in v7.5.0 and earlier you are not asked, so change it straight away).
 
 To use the service with https you can either [configure the service to use https](service.md) or reverse proxy the service from a webserver of your choice (Caddy, IIS, nginx, Apache etc and administer https on those as normal).
 

@@ -37,6 +37,23 @@ Typical flow:
 
 Use narrower roles wherever possible.
 
+### Disabling an account
+
+In releases after v7.5.0 an administrator can disable a user or other security principal without deleting it. Edit it under **Settings > Security > Users** and turn on **Disabled**.
+
+A disabled account can't sign in with a password or with single sign on, its API tokens are refused, and anyone already signed in with it is refused on their next action. Its roles and tokens are kept, and apply again when the account is enabled.
+
+You can't disable the account you are signed in with, or the built-in account the Hub uses for its own instance.
+
+### The default admin account
+
+The default admin is created the first time the Hub starts with an empty data store. See [Installation](../installation/index.md) for its sign in and password.
+
+- It can't be deleted (from v7.2.1). In releases after v7.5.0 you can disable it, once another administrator can sign in.
+- In releases after v7.5.0 nobody can sign in with the default password. The sign in page asks for a new password first, and the default password can't be set as a new password.
+- In v7.5.0 and earlier the default admin is given the Administrator role again each time the service starts. Later releases leave its roles as you set them.
+- In releases after v7.5.0 the Hub only creates it when the data store was read and holds no accounts. A data store which can't be read at startup is reported in **System Status** instead.
+
 ## API Access
 
 Use **API Access** whenever a non-interactive client needs access to the Hub.
@@ -188,7 +205,7 @@ See [OIDC configuration](oidc.md) for the provider setup details.
 
 ## Security Practices
 
-- Change default admin credentials immediately after installation.
+- Change default admin credentials immediately after installation. Once you have your own administrator, consider [disabling the default admin](#disabling-an-account).
 - Use separate service principals for different integration purposes.
 - Scope API tokens narrowly.
 - Prefer named principals over shared anonymous secrets.
@@ -199,7 +216,7 @@ See [OIDC configuration](oidc.md) for the provider setup details.
 
 ### Nobody can sign in as an administrator
 
-On the Hub machine, use the [Hub CLI](hub-cli.md#break-glass-administration) as a local administrator to reset a password, give a user the Administrator role, create a new administrator, or turn password sign in back on when single sign on is unavailable.
+On the Hub machine, use the [Hub CLI](hub-cli.md#break-glass-administration) as a local administrator to reset a password, give a user the Administrator role, create a new administrator, or turn password sign in back on when single sign on is unavailable. The CLI does not enable a disabled account: if every administrator is disabled, create a new administrator with it, then enable the others in the UI.
 
 ### A user can sign in but sees almost nothing
 
