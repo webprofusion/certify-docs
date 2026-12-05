@@ -42,7 +42,7 @@ Renewals run the task automatically after the new certificate is issued.
 
 ## How it works
 
-- Intermediate certificates from the certificate chain are added to the LoadMaster's *Intermediate Certs* store first, if they are not already there. They are named `certify-ca-<thumbprint>`. If the LoadMaster rejects one (for example because the same intermediate is already stored under another name), the task logs a warning and carries on. If the LoadMaster cannot list its intermediate certificates, the task also warns, adds the intermediates without checking whether they exist, and still deploys the certificate.
+- Intermediate certificates from the certificate chain are added to the LoadMaster's *Intermediate Certs* store first, if they are not already there. They are named `certify-<common name>-<thumbprint>`, e.g. `certify-R11-<thumbprint>`. An intermediate the LoadMaster already holds under any other name is recognised by its content and is not added again, and so are those earlier versions of the task added as `certify-ca-<thumbprint>`. If the LoadMaster rejects one, the task logs a warning and carries on. If the LoadMaster cannot list its intermediate certificates, the task also warns, adds the intermediates without checking whether they exist, and still deploys the certificate.
 - The certificate and its private key are then uploaded, replacing any existing certificate with the same name.
 - When the task is previewed or validated, it signs in to the LoadMaster and checks which certificates and intermediates already exist, without changing anything. This catches wrong credentials or addresses before a renewal depends on them.
 
