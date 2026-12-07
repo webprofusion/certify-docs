@@ -76,7 +76,8 @@ const deploymentTaskGroups = [
       { id: 'deployment/tasks/fortigate', name: 'FortiGate', icon: 'fortinet', description: 'Import to FortiOS and move admin, SSL VPN and VIP settings to it.', flags: ['hub', 'beta'] },
       { id: 'deployment/tasks/palo-alto', name: 'Palo Alto Networks', icon: 'palo-alto', description: 'Replace a named certificate on a PAN-OS firewall and commit.', flags: ['hub', 'beta'] },
       { id: 'deployment/tasks/sonicwall', name: 'SonicWall', icon: 'firewall', description: 'Import to SonicOS 7 and switch HTTPS management and SSL VPN to it.', flags: ['hub', 'beta'] },
-      { id: 'deployment/tasks/cisco-fmc', name: 'Cisco Secure Firewall', icon: 'cisco', description: 'Replace a PKCS12 enrollment on FMC and reinstall it on FTD devices.', flags: ['hub', 'beta'] }
+      { id: 'deployment/tasks/cisco-fmc', name: 'Cisco Secure Firewall', icon: 'cisco', description: 'Replace a PKCS12 enrollment on FMC and reinstall it on FTD devices.', flags: ['hub', 'beta'] },
+      { id: 'deployment/tasks/aruba-clearpass', name: 'Aruba ClearPass', icon: 'firewall', description: 'Replace HTTPS, RADIUS or RadSec server certificates on ClearPass nodes via the REST API.', flags: ['hub', 'beta'] }
     ]
   },
   {
