@@ -21,6 +21,12 @@ Use **Production** accounts for real trusted certificates. Optionally use **Stag
 
 Use of Staging accounts is generally rare in practice, more users just work with one production ACME account per instance.
 
+## Moving or Removing a CA Account
+
+To use the same CA account on another instance, select the key icon beside the account under **ACME CA Accounts**. This shows the **Account URI** and **Account Key (PEM)**. On the other instance, add an account for the same certificate authority and enter both values on the **Advanced** tab under **Custom or Imported Account Settings**. Exporting an account needs the Administrator role, as anyone holding the account key can act as that account with the certificate authority.
+
+When you remove an account you can choose **Remove**, which only removes it from that instance, or **Remove and Deactivate**, which also deactivates it with the certificate authority. A deactivated account stops working everywhere, so only deactivate an account which no other instance uses. Deactivation continues in the background after the account is removed, and its outcome is recorded in the instance log.
+
 ## Automatic CA Failover
 
 General settings includes **Enable Automatic CA Failover** and a **Preferred CA** selector. This can be useful, but only when you already have valid and compatible CA accounts configured, understand which certificates the alternative CA can issue, and are comfortable with the environment switching providers when the preferred one fails. In simpler environments, it is usually better to keep one CA path working first and add failover later.
