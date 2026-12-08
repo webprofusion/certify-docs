@@ -32,7 +32,8 @@ On the FortiGate:
    - **Credentials**: an *API Key or Token* credential containing the REST API administrator's token. Select *New* to add one.
    - **FortiGate Address**: the management URL of the FortiGate.
    - **Certificate Name**: the base name for the certificate, e.g. `www_example_com`. It can contain letters, numbers, `.`, `-` and `_`, up to 22 characters, as the task adds the date and time to it.
-   - **VDOM**: the VDOM to import the certificate into. Use `root` unless multiple VDOMs are enabled.
+   - **VDOM**: the VDOM to import the certificate into (default `root`). On multi-VDOM FortiGates, set this to `global` when updating the admin interface certificate or sharing a certificate across VDOMs.
+   - **Keep Previous Certificate**: optionally retain the most recent previous deployment's certificate on the FortiGate for quick manual rollback, deleting only older ones.
    - **Allow Untrusted FortiGate Certificate**: enable this if the FortiGate still uses its default self-signed management certificate.
 3. Save, then run the task with the ▶️ play button.
 4. On the first deployment, select the new certificate wherever it should be used on the FortiGate, for example under *System > Settings > HTTPS server certificate*, in your SSL VPN settings, virtual IPs or SSL inspection profiles. Later renewals move those settings to each new certificate automatically.
@@ -41,12 +42,18 @@ If you already have a certificate imported under exactly the base name (e.g. `ww
 
 ## How it works
 
-- Intermediate certificates from the chain are imported as CA certificates, if they aren't on the FortiGate already, so the FortiGate sends the full chain to clients. If one can't be imported, the task logs a warning and carries on.
-- The certificate and its private key are imported as a new local certificate.
-- The task finds every setting that uses a previous deployment's certificate (named `<name>` or `<name>_<date and time>`) and changes it to the new certificate. Where a setting holds a list of certificates, only the previous certificate in the list is replaced. The admin interface certificate is changed last.
-- Previous certificates are deleted once nothing uses them. If a setting can't be changed, the task reports an error naming it, and keeps the previous certificate so that setting keeps working.
-- FortiOS saves configuration changes as they are made, and HA clusters synchronise them, so there's no separate save step.
-- When the task is previewed or validated, it connects to the FortiGate and lists what deploying would change, without changing anything. This catches a wrong token, address or trusted host setting before a renewal depends on them.
+- If the target FortiGate is detected as a **secondary unit** in an HA cluster, the task stops without making changes so you can point it at the cluster's primary management address.
+- If the FortiGate's configuration save mode (`cfg-save`) is set to `revert`, the task stops without making changes (as FortiOS reverts unsaved changes automatically). If `cfg-save` is `manual`, the task logs a warning reminding you to save the configuration (`execute cfg save`) so changes persist across reboots. When `cfg-save` is `automatic` (the default), FortiOS saves changes immediately and HA clusters synchronise them automatically.
+- If the exact certificate is already imported on the FortiGate (matching by fingerprint), the task reuses it instead of re-importing—making retries and re-deployments idempotent without disrupting active services.
+- Intermediate certificates from the chain are imported as CA certificates, if they aren't on the FortiGate already, so the FortiGate sends the full chain to clients even after a reboot. If one can't be imported, the task logs a warning and carries on.
+- The certificate and its private key are imported as a new local certificate (using `global` scope when **VDOM** is set to `global`, or `vdom` scope otherwise).
+- The task finds every setting that uses a previous deployment's certificate (named `<name>` or `<name>_<date and time>`) and changes it to the new certificate. Where a setting holds a list of certificates, only the previous certificate in the list is replaced. The admin interface certificate is changed last, and cleanup retries briefly if the HTTPS daemon restarts.
+- Previous certificates are deleted once nothing uses them (unless **Keep Previous Certificate** is enabled, which retains the most recent previous certificate and deletes only older ones). If a setting can't be changed, the task reports an error naming it, and keeps the previous certificate so that setting keeps working.
+- When the task is previewed or validated, it connects to the FortiGate and lists the target settings that will be updated (whether deploying a new certificate or checking an already-imported one ahead of the next renewal), without changing anything. This catches a wrong token, address, HA secondary target, `cfg-save = revert`, or trusted host setting before a renewal depends on them.
+
+:::note SSL VPN sessions
+Moving the SSL VPN server certificate (`vpn.ssl.settings`) briefly disconnects active SSL VPN users. Schedule renewals outside peak hours if the certificate is used for SSL VPN.
+:::
 
 ## Troubleshooting
 
