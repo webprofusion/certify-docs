@@ -51,4 +51,25 @@ Then restart the `Certify Management Hub` service, you can then access the servi
 
 This is an example configuration, so you can configure the endpoints and certificates however you prefer.
 
+## HTTP Strict Transport Security (HSTS)
+
+Once the hub is served over https, you can have it send the `Strict-Transport-Security` header by adding an `Hsts` section to `hubservice.json`:
+
+```json
+  "Hsts": {
+    "enabled": true,
+    "maxAgeDays": 365,
+    "includeSubDomains": false,
+    "preload": false
+  }
+```
+
+Restart the `Certify Management Hub` service after changing this section.
+
+- The header is only sent on https requests, and is never sent when the hub is browsed as `localhost`, `127.0.0.1` or `[::1]`.
+- Browsers apply HSTS to every port on the host name. If the UI is also opened over http on the same host (e.g. `http://certifyhub.intranet.yourdomain.com:8080`), browsers will switch it to https on that port, where it will fail to load. Only enable HSTS once the UI is used over https alone.
+- Set `includeSubDomains` only if every subdomain of the hub's host name is served over https.
+- To withdraw a policy browsers have already stored, set `maxAgeDays` to `0` and keep it enabled until they have revisited the hub.
+- If a reverse proxy terminates TLS in front of the hub, the hub only sees http requests and will not send the header. Configure the header on the proxy instead.
+
 Note that when using the app remotely the UI (e.g. via Tailscale etc) may take a while to load the WASM files etc for the first time, subsequent loads are much faster.
