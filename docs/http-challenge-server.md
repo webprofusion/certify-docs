@@ -22,3 +22,7 @@ create/update `c:\programdata\certify\serviceconfig.json` (`serviceconfig.debug.
   "httpChallengeServerPort": 81
 }
 ```
+
+### Certify Management Hub
+
+On a hub, the challenge server must use the hub API to look up challenge responses. If you upgraded from *Certify Certificate Manager*, or HTTP validation is failing on the hub itself, go to **Settings > General > Service Config > HTTP Challenge Server API**, click **Use Current Hub API**, then **Apply**. See [HTTP Challenge Server API](hub/installation/service.md#http-challenge-server-api).

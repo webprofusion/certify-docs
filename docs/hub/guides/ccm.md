@@ -8,6 +8,8 @@ Joining an existing *Certify Certificate Manager* (CCM) instance to the Hub allo
 
 If you are using *Certify Management Agent* on Linux or macOS, [see our agent guide](agent.md).
 
+To replace a CCM install with a hub on the same server, see [Upgrade from Certify Certificate Manager](../installation/windows.md#upgrade-from-certify-certificate-manager).
+
 Start with the [latest version](https://certifytheweb.com/home/changelog?product=ccm) of Certify Certificate Manager (v7+) with Hub support.
 
 Basic sequence:

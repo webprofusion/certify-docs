@@ -10,7 +10,7 @@ Use this guide when you are deploying *Certify Management Hub* for the first tim
 1. Choose your platform: [containers](containers.md), [Windows](windows.md), or [Linux](linux.md).
 2. Install the Hub and sign in with the default admin account.
 3. Set a new password when asked. In v7.5.0 and earlier you are not asked, so change the default password immediately.
-4. Review [Hub service configuration](service.md) before exposing the UI to other users.
+4. Review [Hub service configuration](service.md) before exposing the UI to other users. On Windows and Linux the Hub can only be reached from its own machine until you configure this.
 
 ## Installing Certify Management Hub
 
@@ -42,6 +42,8 @@ Due to the nature of the work the management hub performs we do not recommend ho
 By default the app will check for updates when you open the UI.  Some updates are critical to ensure continuous operation, and only the latest version is supported. In particular if you are managing multiple instances of *Certify Certificate Manager* or *Certify Agent* you may need to upgrade these so that the hub can continue to communicate with them properly.
 
 The latest release notes for the app can be found at https://certifytheweb.com/home/changelog?product=hub
+
+To turn an existing *Certify Certificate Manager* install into a hub, see [Upgrade from Certify Certificate Manager](windows.md#upgrade-from-certify-certificate-manager).
 
 ## System Requirements
 

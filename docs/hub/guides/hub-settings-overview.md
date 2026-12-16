@@ -81,7 +81,7 @@ The General area groups settings such as:
 
 - preferences
 - external certificate managers
-- service config
+- service config (see [HTTP Challenge Server API](../installation/service.md#http-challenge-server-api))
 - certificate renewal settings
 - default private key type
 - automatic CA failover
