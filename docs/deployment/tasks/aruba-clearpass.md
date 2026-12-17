@@ -26,6 +26,7 @@ On ClearPass:
   - **Operator Profile**: assign a profile with read/write access to *Policy Manager Certificates* and read access to *Cluster / Server* configuration (e.g. *Super Administrator* or a dedicated custom profile).
   - Note the **Client ID** and **Client Secret**.
 - Ensure ClearPass can reach Certify Management Hub over the network. If the Hub uses an HTTPS certificate issued by a private CA, add that CA to the ClearPass **Trust List** (*Administration > Certificates > Trust List*) with usage enabled for *Other*, otherwise ClearPass will reject the download URL.
+- When running this task on the Management Hub itself, set the **Management Hub API URL** under *Settings > General > Service Config* to a URL ClearPass can reach, e.g. `https://hub.example.com:8443`. ClearPass downloads the certificate from this URL, so a `localhost` or `127.0.0.1` address does not work, and the Hub must be listening on that address or be behind a reverse proxy which is.
 - If replacing a `RADIUS` or `RadSec` certificate, ensure the issuing CA chain is present and enabled in the ClearPass **Trust List** before deploying.
 
 ## Setting up the task
@@ -53,6 +54,8 @@ Renewals run the task automatically after the new certificate is issued.
 
 ## Troubleshooting
 
+- **Management Hub API URL is not configured, or cannot be used by other devices**: the task is running on the Hub itself. Set the **Management Hub API URL** under *Settings > General > Service Config* to a URL ClearPass can reach.
+- **Management Hub API client is not available**: the task is running on a joined instance. Confirm the instance is connected to the Hub.
 - **Could not sign in to ClearPass**: check the Client ID and Client Secret, and confirm the API client is enabled with the `client_credentials` grant type.
 - **HTTP 422 / URL not trusted or Cert File is empty**: confirm ClearPass can reach the connected Management Hub URL, and if the Hub uses a private CA certificate, add that CA to ClearPass's *Trust List* with *Other* usage enabled.
 - **HTTP 404 updating `HTTPS(RSA)` or `HTTPS(ECC)`**: ClearPass 6.9 and earlier has a single HTTPS slot. Set *Certificate Usage* to `HTTPS (ClearPass 6.9 and earlier)`.
