@@ -120,7 +120,7 @@ Current built-in DNS API providers include:
 | [Aliyun](https://poshac.me/docs/latest/Plugins/Aliyun/) | Built-in | Community-contributed |
 | [IONOS](https://poshac.me/docs/latest/Plugins/IONOS) | Built-in | Community-contributed |
 | Microsoft DNS | Built-in | Community-contributed. Uses WMI/CIM directly. See also the Posh-ACME based Microsoft DNS provider below, which uses the DnsServer PowerShell module instead. |
-| Simple DNS Plus | Built-in | Community-contributed |
+| Simple DNS Plus | Built-in | Community-contributed (deprecated — use the Posh-ACME Simple DNS Plus provider below). |
 | TransIP | Built-in | Community-contributed |
 
 Posh-ACME based DNS providers:
@@ -180,6 +180,7 @@ Posh-ACME based DNS providers:
 | Rackspace Cloud | [Rackspace plugin](https://poshac.me/docs/latest/Plugins/Rackspace/) |
 | RFC2136 (nsupdate) | [RFC2136 plugin](https://poshac.me/docs/latest/Plugins/RFC2136/) |
 | Selectel | [Selectel plugin](https://poshac.me/docs/latest/Plugins/Selectel/) |
+| Simple DNS Plus | [SimpleDNSPlus plugin](https://poshac.me/docs/latest/Plugins/SimpleDNSPlus/) |
 | Simply.com | [SimplyCom plugin](https://poshac.me/docs/latest/Plugins/SimplyCom/) |
 | Spaceship | [Spaceship plugin](https://poshac.me/docs/latest/Plugins/Spaceship/) |
 | Technitium | [Technitium plugin](https://poshac.me/docs/latest/Plugins/Technitium/) |
