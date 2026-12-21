@@ -40,6 +40,10 @@ On ClearPass:
    - **Allow Untrusted ClearPass Certificate**: enable this if ClearPass still uses a self-signed or private-CA management certificate.
 3. Save, then test with preview or run the task with the ▶️ play button.
 
+:::tip Deploying to multiple certificate usages
+To deploy the same certificate to more than one slot (for example `RADIUS`, `RadSec`, and `HTTPS (RSA)`), add a separate *Deploy to Aruba ClearPass* task for each usage and order the `HTTPS` task **last**. Replacing an HTTPS certificate restarts the ClearPass web server, which can interrupt subsequent ClearPass API tasks if it runs earlier in the list.
+:::
+
 Renewals run the task automatically after the new certificate is issued.
 
 ## How it works
