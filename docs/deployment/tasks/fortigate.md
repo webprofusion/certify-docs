@@ -15,7 +15,7 @@ This task requires [Certify Management Hub](../../hub/index.md). It runs on the 
 
 The *Deploy to FortiGate* task imports the certificate to a Fortinet FortiGate using the FortiOS REST API. It then moves everything that used the previous certificate over to the new one, such as the admin interface, SSL VPN, virtual IPs, SSL inspection profiles, and global settings like DNS and FortiToken push.
 
-FortiOS can't replace a certificate in place, so each deployment imports the certificate under a new name, `<name>_<date and time>` (for example `www_example_com_261113101500`). The settings that used the previous certificate are switched to the new one, then the previous certificate is deleted. You set up where the certificate is used once, and renewals keep those settings up to date.
+FortiOS has no reliable way to replace a certificate in place, so each deployment imports the certificate under a new name, `<name>_<date and time>` (for example `www_example_com_261113101500`). The settings that used the previous certificate are switched to the new one, then the previous certificate is deleted. You set up where the certificate is used once, and renewals keep those settings up to date.
 
 ## Before you start
 
@@ -45,13 +45,24 @@ On the FortiGate:
    - **Credentials**: an *API Key or Token* credential containing the REST API administrator's token. Select *New* to add one.
    - **FortiGate Address**: the management URL of the FortiGate.
    - **Certificate Name**: the base name for the certificate, e.g. `www_example_com`. It can contain letters, numbers, `.`, `-` and `_`, up to 22 characters, as the task adds the date and time to it.
-   - **VDOM**: the VDOM to import the certificate into (default `root`). On multi-VDOM FortiGates, set this to `global` when updating the admin interface certificate or sharing a certificate across VDOMs.
+   - **VDOM**: the VDOM to import the certificate into (default `root`). On multi-VDOM FortiGates, set this to `global` for global settings such as the admin interface, DNS or FortiToken push, or to share a certificate across VDOMs. See [Multiple VDOMs](#multiple-vdoms).
    - **Keep Previous Certificate**: optionally retain the most recent previous deployment's certificate on the FortiGate for quick manual rollback, deleting only older ones.
    - **Allow Untrusted FortiGate Certificate**: enable this if the FortiGate still uses its default self-signed management certificate.
 3. Save, then run the task with the ▶️ play button.
 4. On the first deployment, select the new certificate wherever it should be used on the FortiGate, for example under *System > Settings > HTTPS server certificate*, in your SSL VPN settings, virtual IPs or SSL inspection profiles. Later renewals move those settings to each new certificate automatically.
 
 If you already have a certificate imported under exactly the base name (e.g. `www_example_com`), the first deployment replaces it too, and moves its settings to the new certificate.
+
+## Multiple VDOMs
+
+A certificate imported into a VDOM can only be used by that VDOM's own settings. A `global` certificate can be used by global settings and in every VDOM, so the simplest setup is one task with **VDOM** set to `global`. It moves the settings that used the previous certificate in all of them.
+
+You can also use separate tasks, for example one with **VDOM** set to `global` for the admin interface, and one for each VDOM:
+
+- Put the `global` task last in the task list. FortiOS refuses to import a certificate into a VDOM if it's already there as `global`, but allows the reverse.
+- Give the `global` task a different **Certificate Name** from the others. Otherwise the task for a VDOM treats the `global` certificate as its own previous one, and fails because it can't change global settings.
+
+If you change **VDOM** to `global` on a task that has already deployed to a VDOM, the task no longer manages the certificate in that VDOM. Select the new certificate in the VDOM's settings, then delete the old one.
 
 ## How it works
 
@@ -76,6 +87,6 @@ Moving the SSL VPN server certificate (`vpn.ssl.settings`) briefly disconnects a
 - **Could not be changed to use it**: the new certificate was imported, but the named setting still uses the previous certificate. Check the admin profile allows changing that part of the configuration, or select the new certificate there yourself, then delete the previous certificate.
 - **Failed to import, error -327**: the FortiGate doesn't accept the certificate's key type or size. FortiGates with a low encryption license, which includes evaluation VMs, only accept 512 bit RSA keys, which public certificate authorities don't issue. A full license is needed to use a public certificate.
 - **Failed to import, error -651**: the certificate has expired, or isn't valid yet by the FortiGate's own clock. Check the date and time on the FortiGate, and set it to use NTP.
-- **The same certificate is already on the FortiGate**: the certificate was imported under another name, and FortiOS doesn't store the same certificate twice. Set *Certificate Name* to the name shown in the message so the task takes it over, or delete it from the FortiGate and run the task again.
-- **Could not list certificates (HTTP 424)**: check the VDOM name. Use `global` for global scope.
+- **The same certificate is already on the FortiGate** (error -328): the certificate was imported under another name, and FortiOS doesn't store the same certificate twice. If another task with **VDOM** set to `global` imported it, move that task to the end of the task list, which works from the next renewal (see [Multiple VDOMs](#multiple-vdoms)). Otherwise, set *Certificate Name* to the name shown in the message so the task takes it over, or delete it from the FortiGate and run the task again.
+- **Could not list certificates (HTTP 424)**: check the VDOM name, including upper and lower case. Use `global` for global scope.
 - **Could not delete previous certificate**: the new certificate is in use, but the previous one is still on the FortiGate. It may be used by a setting the task couldn't find. Check where it is used under *System > Certificates*, then delete it.
