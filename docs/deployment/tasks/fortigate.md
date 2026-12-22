@@ -13,7 +13,7 @@ This task is a beta release for testing.
 This task requires [Certify Management Hub](../../hub/index.md). It runs on the Hub itself, or on an instance [joined to the Hub](../../hub/guides/ccm.md#hub-join). On a standalone instance, the task editor shows a banner saying so, and the task fails if it runs.
 :::
 
-The *Deploy to FortiGate* task imports the certificate to a Fortinet FortiGate using the FortiOS REST API. It then moves everything that used the previous certificate over to the new one, such as the admin interface, SSL VPN, virtual IPs and SSL inspection profiles.
+The *Deploy to FortiGate* task imports the certificate to a Fortinet FortiGate using the FortiOS REST API. It then moves everything that used the previous certificate over to the new one, such as the admin interface, SSL VPN, virtual IPs, SSL inspection profiles, and global settings like DNS and FortiToken push.
 
 FortiOS can't replace a certificate in place, so each deployment imports the certificate under a new name, `<name>_<date and time>` (for example `www_example_com_261113101500`). The settings that used the previous certificate are switched to the new one, then the previous certificate is deleted. You set up where the certificate is used once, and renewals keep those settings up to date.
 
@@ -21,7 +21,20 @@ FortiOS can't replace a certificate in place, so each deployment imports the cer
 
 On the FortiGate:
 
-- Create a REST API administrator (*System > Administrators > Create New > REST API Admin*) and note its API token. Its admin profile needs read and write access to the parts of the configuration that use the certificate, for example *System*, *VPN* and *Firewall*.
+- Create a REST API administrator (*System > Administrators > Create New > REST API Admin*) and note its API token.
+- Its admin profile needs *Read/Write* access to *System* and *VPN*, and to each part of the configuration that uses the certificate:
+
+  | Permission | Used for |
+  | --- | --- |
+  | *System* | Admin interface, DNS, FortiToken push |
+  | *VPN* | Importing and deleting certificates, SSL VPN, IPsec |
+  | *Firewall* | Virtual IPs, SSL inspection profiles |
+  | *User & Device* | Authentication settings, SAML, LDAP and RADIUS |
+  | *Network* | Explicit web proxy |
+  | *Security Profile* | VoIP profiles |
+  | *Log & Report* | Syslog and other logging |
+
+- If the FortiGate uses multiple VDOMs, give the administrator the VDOM the certificate is for, and also the VDOM of the interface that Certify connects to. To deploy with **VDOM** set to `global`, the admin profile's scope must be *Global*.
 - Add the address of the computer running Certify to the administrator's *Trusted Hosts*. Requests from any other address are refused.
 - Note the management address of the FortiGate, including the admin HTTPS port if it isn't 443, e.g. `https://192.168.1.99` or `https://fw.example.com:10443`.
 
@@ -57,10 +70,12 @@ Moving the SSL VPN server certificate (`vpn.ssl.settings`) briefly disconnects a
 
 ## Troubleshooting
 
-- **Access denied**: check the API token, that the REST API administrator's trusted hosts include the computer running Certify, and that its admin profile allows changing the settings that use the certificate.
+- **Access denied**: check the API token, that the REST API administrator's trusted hosts include the computer running Certify, and that its admin profile allows changing the settings that use the certificate. After several failed attempts the FortiGate refuses every request from the same computer for about a minute, even with a correct token, so wait before trying again.
 - **Unexpected response**: check the FortiGate Address points to the management interface, including the admin HTTPS port.
 - **Could not connect**: check Certify can reach the management address and port. If the FortiGate uses a self-signed management certificate, enable *Allow Untrusted FortiGate Certificate*.
-- **Could not be changed to use it**: the new certificate was imported, but the named setting still uses the previous certificate. Check the admin profile allows changing that part of the configuration, or select the new certificate there yourself, then delete the previous certificate. Certificates selected in a nested part of a profile, such as the SIP settings of a VoIP profile, always have to be changed by hand.
-- **The same certificate is already on the FortiGate**: the certificate was imported under another name, and FortiOS doesn't store the same certificate twice. Set *Certificate Name* to that name so the task takes it over, or delete it from the FortiGate and run the task again.
+- **Could not be changed to use it**: the new certificate was imported, but the named setting still uses the previous certificate. Check the admin profile allows changing that part of the configuration, or select the new certificate there yourself, then delete the previous certificate.
+- **Failed to import, error -327**: the FortiGate doesn't accept the certificate's key type or size. FortiGates with a low encryption license, which includes evaluation VMs, only accept 512 bit RSA keys, which public certificate authorities don't issue. A full license is needed to use a public certificate.
+- **Failed to import, error -651**: the certificate has expired, or isn't valid yet by the FortiGate's own clock. Check the date and time on the FortiGate, and set it to use NTP.
+- **The same certificate is already on the FortiGate**: the certificate was imported under another name, and FortiOS doesn't store the same certificate twice. Set *Certificate Name* to the name shown in the message so the task takes it over, or delete it from the FortiGate and run the task again.
 - **Could not list certificates (HTTP 424)**: check the VDOM name. Use `global` for global scope.
 - **Could not delete previous certificate**: the new certificate is in use, but the previous one is still on the FortiGate. It may be used by a setting the task couldn't find. Check where it is used under *System > Certificates*, then delete it.
