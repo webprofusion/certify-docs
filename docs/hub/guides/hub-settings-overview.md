@@ -88,6 +88,7 @@ The General area groups settings such as:
 - preferred CA
 - ACME ARI behavior
 - strict ACME order identifiers (see [Names in the CSR](../../guides/csr.md#names-in-the-csr))
+- whether SSH tasks refuse a changed host key (see [SSH host keys](../../deployment/remote-deployment.md#ssh-host-keys))
 - status reporting and telemetry
 - whether the instance can be changed locally (see [Restricting local changes](ccm.md#restricting-local-changes))
 

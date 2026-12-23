@@ -29,6 +29,7 @@ Each task exports one file. To export several files, add one task for each, or u
    - **Export As** (required): the type of file to export. See [Export types](#export-types). The default is *PFX*.
    - **Strict Export**: if enabled, only intermediate certificates from the certificate's own PFX file are exported. Certificates found in the local certificate store are not added to the chain.
    - **Optional New Password**: a stored password credential to protect the exported private key. Only shown when *Export As* includes the private key. See [Optional New Password](#optional-new-password).
+   - **SSH Host Key Fingerprint** (optional): for *SSH (Remote)* only, the expected fingerprint of the server. If blank, the server's key is remembered on first use. See [SSH host keys](../remote-deployment.md#ssh-host-keys).
 4. Save, then run the task with the ▶️ play button to test it.
 
 ## Export types
@@ -81,5 +82,6 @@ The app uses the SSH.NET library for SSH connections. If you use a private key f
 - **Failed to copy to destination file. Ensure the target directory exists**: the destination folder doesn't exist, or the account writing the file doesn't have permission to write there.
 - **Task using Windows Credentials requires a valid username and password**: the selected stored credentials are missing a username or password.
 - **Export failed due to connection or file copy failure**: the SFTP copy failed. Check the task log for the reason, e.g. the target host or credentials are wrong, or the destination folder doesn't exist or isn't writable by the SSH user.
+- **The SSH host key for ... has changed** or **does not match**: the server's identity is not the one expected. The message says whether the connection was allowed or refused. See [SSH host keys](../remote-deployment.md#ssh-host-keys).
 - **Export - the new password credential could not be unlocked or was not accessible**: the stored credential selected for *Optional New Password* could not be read, or has no password.
 - **Export - the credentials for this task could not be unlocked or were not accessible**: the PFX password credential of the managed certificate (*Certificate > Advanced > Signing & Security*) could not be read.

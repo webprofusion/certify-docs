@@ -52,6 +52,10 @@ Example: `/etc/ssl/mysite/fullchain.pem`
 
 Example: `/etc/ssl/mysite/chain.pem`
 
+### SSH Host Key Fingerprint
+
+(Optional.) For *SSH (Remote)* only, the expected fingerprint of the server. If blank, the server's key is remembered on first use. See [SSH host keys](../remote-deployment.md#ssh-host-keys).
+
 ## How it works
 
 - The task exports each file you set, in this order: cert, key, CA chain, full chain. Each file is written the same way as an [Export Certificate](./export-certificate.md) task.
@@ -86,4 +90,5 @@ The app uses the SSH.NET library for SSH connections. If you use a private key f
 - **UNC Path (e.g. \\\\SERVERNAME\\Share) is expected for Windows Network resource paths**: with *Windows (Network)*, every path must start with `\\`.
 - **Source certificate file is not present. Export cannot continue**: the managed certificate doesn't have a certificate file yet. Request the certificate first.
 - **Cannot write file to a directory name** or **Failed to copy to destination file. Ensure the target directory exists**: check each path is a full file name, the folder exists, and the account writing the files can write there.
+- **The SSH host key for ... has changed** or **does not match**: the server's identity is not the one expected. The message says whether the connection was allowed or refused. See [SSH host keys](../remote-deployment.md#ssh-host-keys).
 - **Export failed due to connection or file copy failure**: the SFTP copy failed. Check the task log for the reason, e.g. the target host or credentials are wrong, or the folder doesn't exist or isn't writable by the SSH user without `sudo`.

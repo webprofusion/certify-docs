@@ -13,7 +13,7 @@ To use a certificate with your web server, the service you are targeting needs t
 ### Authentication
 This option lets you specify credentials if you are deploying to a remote server. If you are just deploying to the local machine leave this option set to *Local*. 
 
-To deploy to a remote server via SSH you can select the SSH option and provide/select the credentials to use.
+To deploy to a remote server via SSH you can select the SSH option and provide/select the credentials to use. The server's identity is checked when connecting, see [SSH host keys](../remote-deployment.md#ssh-host-keys).
 
 ### File Paths
 You can decide which output files you want and where they should be written to. The file paths should be *full filenames*, not just directories. Typically the actual filename doesn't matter and you can name them according your own preferences, the file extension is also not important and conventions can vary. The most important thing is for your Apache config to point to the correct files. Every file is optional, but you need to set at least one:

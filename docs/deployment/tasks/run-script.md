@@ -26,6 +26,7 @@ To run a PowerShell script, use the [Run a PowerShell Script](./powershell.md) t
    - **Arguments (optional)**: arguments to pass to the program or script, as you would type them on a command line.
    - **Script Timeout Mins.**: how long to wait for the command to finish, from 1 to 120 minutes. Leave it blank to use the default of 2 minutes.
    - **Launch New Process**: applies when the command runs as another Windows user. If enabled, the command is started as a new process under that user. If disabled (the default), the command runs under impersonation of that user.
+   - **SSH Host Key Fingerprint** (optional): for *SSH (Remote)* only, the expected fingerprint of the server. If blank, the server's key is remembered on first use. See [SSH host keys](../remote-deployment.md#ssh-host-keys).
 4. Save, then run the task with the ▶️ play button to test it.
 
 ## How it works
@@ -54,5 +55,6 @@ The app uses the SSH.NET library for SSH connections. If you use a private key f
 - **Script exited with the following ExitCode**: the command ran but reported an error. Check the output in the task log.
 - **Script ran but took too long to exit and was closed**: the command was still running when the timeout was reached. Increase *Script Timeout Mins.* or check whether the command is waiting for input.
 - **Command failed: ... :: Could not connect to ...**: the task couldn't connect or sign in to the SSH target host. Check the *Target Host*, port, firewall and SSH credentials.
+- **The SSH host key for ... has changed** or **does not match**: the server's identity is not the one expected. The message says whether the connection was allowed or refused. See [SSH host keys](../remote-deployment.md#ssh-host-keys).
 - **Command failed: ... :: Exit status ...**: the command ran over SSH but reported an error. The message includes the command's output.
 - **Command failed: ... :: The command did not complete within the timeout**: the SSH command was still running when the timeout was reached. Increase *Script Timeout Mins.* or check whether the command is waiting for input.

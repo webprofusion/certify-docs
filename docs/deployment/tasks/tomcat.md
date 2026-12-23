@@ -36,6 +36,8 @@ When the deployment task is next executed the certificate will be exported as a 
 
 To protect the exported PFX with a password, set the task's *Optional New Password* to a stored password credential, and set the same password as `certificateKeystorePassword` in your Tomcat connector configuration.
 
+When deploying over SSH the server's identity is checked when connecting, see [SSH host keys](../remote-deployment.md#ssh-host-keys).
+
 ## Restart Tomcat
 
 Then, add a [Stop, Start or Restart a Service](./restart-service.md) task to restart the Apache Tomcat service.
