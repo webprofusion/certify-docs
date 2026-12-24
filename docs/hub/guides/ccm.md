@@ -22,6 +22,16 @@ Basic sequence:
 
 Do not reuse cloned settings from an already joined instance. If two instances share the same joined identity, they become difficult to manage correctly.
 
+ To de-duplicate a clone, on the cloned server only:
+
+ - Open the CCM app and under Stored Credentials delete the Management Hub Joining Key and Management Hub Request Auth Secret. Close the Certify Certificate Manager app and stop the Certify background service.
+ - Take a backup copy of `C:\ProgramData\certify`.
+ - Delete (or move elsewhere) `C:\ProgramData\certify\hubinstance.identity.json`.
+ - Edit `C:\ProgramData\certify\serviceconfig.json` and set "HubAssignedInstanceId" to an empty string: "" if set
+ - Edit `appsettings.json` and remove the InstanceId entry, this will be repopulated with a unique value when the service restarts.
+ - Delete `C:\ProgramData\certify\reg_1` to reset the previously copied license info to avoid confusion 
+ - Start the Certify service again. Rejoin the Hub as normal.
+
 ## Security
 
 :::warning Important
